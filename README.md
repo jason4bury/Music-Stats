@@ -6,7 +6,7 @@
 
 Your music collection in numbers: decades, years, genres, artists, albums and formats, read from your music's tags and run in Docker.
 
-![Version](https://img.shields.io/badge/version-v1.01-blue)
+![Version](https://img.shields.io/badge/version-v1.02-blue)
 ![Platform](https://img.shields.io/badge/platform-Docker-2496ED?logo=docker&logoColor=white)
 ![Node.js](https://img.shields.io/badge/Node.js-22-339933?logo=nodedotjs&logoColor=white)
 ![Licence](https://img.shields.io/badge/licence-MIT-green)
@@ -69,8 +69,8 @@ Music Stats reads the tags of the music in your folders (MP3, FLAC, M4A, OGG, Op
    ```
 
    This pulls `jason4bury/music-stats` from Docker Hub. To build the image yourself, run `docker build -t jason4bury/music-stats .` in this repository first.
-5. Open `http://<your-server>:3050` and sign in. At first each folder you mounted is read as a collection of its own; the numbers appear when the scan finishes.
-6. To choose exactly which folders are read, open **Settings**, press **Add folder**, click through to a folder, name it and press **Add this folder**. **Remove** takes one off.
+5. Open `http://<your-server>:3050` and sign in. Nothing is read yet: the app starts with no music folders picked.
+6. Open **Settings**, press **Add folder**, click through to a folder, name it and press **Add this folder**. Add as many as you like; the numbers appear when the scan finishes. **Remove** takes one off.
 
 To use a different port on the host, change the first number in `"3050:3050"` in `docker-compose.yml`.
 
@@ -95,7 +95,7 @@ Your music folders (`MUSIC_FOLDER`, `MUSIC_FOLDER_2`) and the app settings live 
 | `MUSIC_FOLDER_2` | | A second music folder (remove the `#` from its line in `docker-compose.yml`) |
 | `APP_USERNAME`, `APP_PASSWORD` | Yes | The sign-in account |
 | `SESSION_SECRET` | Yes | Random string of 32+ characters that signs the sign-in cookie |
-| `COLLECTIONS` | | Optional: the folders to read until any are picked in Settings, as `Name=folder`, such as `Music=/music/Music, Soundtracks=/music/Soundtracks`. Without it, each folder mounted under `/music` is read |
+| `COLLECTIONS` | | Optional: the folders to read until any are picked in Settings, as `Name=folder`, such as `Music=/music/Music, Soundtracks=/music/Soundtracks`. Without it, nothing is read until folders are picked in Settings |
 | `MUSIC_ROOT` | | The folder Settings can browse (default `/music`; only needed without Docker) |
 | `SCAN_READERS` | | How many files are read at once (default 16). More can be quicker over a network; fewer is gentler on a slow disk |
 | `SCAN_HOURS` | | Look for new and changed files every this many hours (default 24; 0 means only at start-up and when you press Rescan) |

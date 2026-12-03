@@ -6,6 +6,14 @@ v<major>.<minor> (two-digit minor) to match the Git tags and Docker image tags.
 
 ## [Unreleased]
 
+## [1.02] - 2026-12-03
+
+### Changed
+- A new install starts with no music folders, instead of reading every folder mounted under
+  `/music` straight away. Pick the folders in **Settings** (**Add folder**); until then the page
+  says so. `COLLECTIONS` in `.env` still gives a first list if it is set, and folders already
+  picked in Settings are kept.
+
 ## [1.01] - 2026-11-24
 
 ### Changed

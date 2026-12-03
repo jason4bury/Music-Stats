@@ -24,16 +24,11 @@ function inside(rel) {
 }
 const relOf = (full) => path.relative(ROOT, full).split(path.sep).join('/');
 
-// Before anything is saved in Settings: COLLECTIONS from .env, or else each folder mounted in
-// MUSIC_ROOT as a collection of its own (or MUSIC_ROOT itself when nothing is mounted below it).
+// Before anything is saved in Settings: COLLECTIONS from .env if it is set, or else no folders,
+// so nothing is read until folders are picked in Settings.
 let envList = null;
 function fromEnv() {
-  if (envList) return envList;
-  if ((process.env.COLLECTIONS || '').trim()) return (envList = parseCollections(process.env.COLLECTIONS));
-  let dirs = [];
-  try { dirs = fs.readdirSync(ROOT, { withFileTypes: true }).filter((e) => e.isDirectory() && !e.name.startsWith('.')).map((e) => e.name); } catch { /* no root yet */ }
-  // Built directly rather than through parseCollections, so folder names with commas are fine.
-  envList = dirs.length ? dirs.map((d) => ({ name: d.replace(/[/]/g, ' '), dir: path.join(ROOT, d) })) : [{ name: 'Music', dir: ROOT }];
+  if (!envList) envList = (process.env.COLLECTIONS || '').trim() ? parseCollections(process.env.COLLECTIONS) : [];
   return envList;
 }
 

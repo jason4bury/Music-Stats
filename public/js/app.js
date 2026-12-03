@@ -180,7 +180,8 @@
     if (!t.tracks) {
       const scanning = data.scan.scanning;
       $('cards').replaceChildren(el('div', { class: 'card wide' }, el('p', { text: scanning ? 'Reading your music for the first time. The numbers appear as soon as it finishes.'
-        : Object.keys(filters).length || filters.q ? 'Nothing matches. Try removing a filter or changing the search.' : 'No music found yet. Check the music folders in docker-compose.yml, then press Rescan.' })));
+        : Object.keys(filters).length || filters.q ? 'Nothing matches. Try removing a filter or changing the search.' : !about.collections.length ? 'No music folders picked yet. Open Settings and press Add folder to choose which folders are read.'
+          : 'No music found yet. Check the music folders in docker-compose.yml, then press Rescan.' })));
       return;
     }
 
