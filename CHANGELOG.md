@@ -6,6 +6,17 @@ v<major>.<minor> (two-digit minor) to match the Git tags and Docker image tags.
 
 ## [Unreleased]
 
+## [1.03] - 2026-12-26
+
+### Changed
+- Runs on Node.js 24 (the current long-term version) instead of Node.js 22.
+- The app no longer runs as root inside its container. It starts as the ordinary user `node`
+  (uid 1000) and first makes its data folder belong to that user, so a cache and settings written
+  by an older version carry on working. Your music folders are only read, never changed.
+- New optional `PUID` and `PGID` settings run it as a different user, such as your NAS user. If
+  the user can't write to the data folder or read the music, the app runs as root as before and
+  its log says why.
+
 ## [1.02] - 2026-12-03
 
 ### Changed

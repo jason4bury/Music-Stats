@@ -6,9 +6,9 @@
 
 Your music collection in numbers: decades, years, genres, artists, albums and formats, read from your music's tags and run in Docker.
 
-![Version](https://img.shields.io/badge/version-v1.02-blue)
+![Version](https://img.shields.io/badge/version-v1.03-blue)
 ![Platform](https://img.shields.io/badge/platform-Docker-2496ED?logo=docker&logoColor=white)
-![Node.js](https://img.shields.io/badge/Node.js-22-339933?logo=nodedotjs&logoColor=white)
+![Node.js](https://img.shields.io/badge/Node.js-24-339933?logo=nodedotjs&logoColor=white)
 ![Licence](https://img.shields.io/badge/licence-MIT-green)
 ![Last commit](https://img.shields.io/github/last-commit/jason4bury/Music-Stats)
 
@@ -55,7 +55,7 @@ Music Stats reads the tags of the music in your folders (MP3, FLAC, M4A, OGG, Op
 
 - Docker with Docker Compose v2 (Docker Desktop on Windows, or Docker Engine on Linux or a NAS)
 - Your music folders reachable from the Docker host
-- To run without Docker: Node.js 22.12 or later
+- To run without Docker: Node.js 24 or later
 
 ## 📦 Installation
 
@@ -99,6 +99,7 @@ Your music folders (`MUSIC_FOLDER`, `MUSIC_FOLDER_2`) and the app settings live 
 | `MUSIC_ROOT` | | The folder Settings can browse (default `/music`; only needed without Docker) |
 | `SCAN_READERS` | | How many files are read at once (default 16). More can be quicker over a network; fewer is gentler on a slow disk |
 | `SCAN_HOURS` | | Look for new and changed files every this many hours (default 24; 0 means only at start-up and when you press Rescan) |
+| `PUID`, `PGID` | | The user and group the app runs as in the container (default 1000, the image's `node` user), such as `1026` and `100` for a Synology user. The app makes its data folder belong to them when it starts; if they can't write to it or read the music, it runs as root and its log says so |
 
 The app refuses to start if the sign-in settings are missing or still the example values, and says which one in `docker compose logs music-stats`.
 
@@ -132,7 +133,7 @@ The cache of tags (`library.json`) and the folders picked in Settings (`settings
 
 ### Running without Docker
 
-Install Node.js 22.12+, run `npm ci --omit=dev`, set `MUSIC_ROOT` in `.env` to the folder that holds your music (such as `D:/`) and start it with `npm start`. Pick the folders in Settings. The cache and settings go in `./data` unless `DATA_DIR` is set, and it listens on port 3050 unless `PORT` is set.
+Install Node.js 24+, run `npm ci --omit=dev`, set `MUSIC_ROOT` in `.env` to the folder that holds your music (such as `D:/`) and start it with `npm start`. Pick the folders in Settings. The cache and settings go in `./data` unless `DATA_DIR` is set, and it listens on port 3050 unless `PORT` is set.
 
 ### Project layout
 
